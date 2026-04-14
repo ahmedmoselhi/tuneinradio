@@ -173,7 +173,7 @@ class TuneinRadioSetup(Screen, ConfigListScreen):
         else:
             sp = []
             sp = path.split('/')
-            print sp
+            print(sp)
             if len(sp) > 1:
                 if sp[1] != 'media':
                    
@@ -186,11 +186,11 @@ class TuneinRadioSetup(Screen, ConfigListScreen):
             while m and not mounted:
                 if m.find('/%s/%s' % (sp[1], sp[2])) is not -1:
                     mounted = True
-                    print m
+                    print(m)
                     sp2 = m.split(' ')
-                    print sp2
+                    print(sp2)
                     if sp2[2].startswith('ext') or sp2[2].endswith('fat'):
-                        print '[stFlash] swappable'
+                        print('[stFlash] swappable')
                         self.swappable = True
                 m = f.readline()
 

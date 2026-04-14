@@ -1,6 +1,6 @@
 import sys
 
-print "we are here",sys.argv
+print("we are here",sys.argv)
 import os,inspect
 def module_path(local_function):
    ''' returns the module path without the use of __file__.  Requires a function defined 
@@ -12,7 +12,7 @@ def main():
 
 global __modpath__
 __file__ = module_path(main)
-print __file__
+print(__file__)
 ######################################
 
 
@@ -32,7 +32,7 @@ from os import listdir as os_listdir
 import sys
 import os
 dpath = os.path.abspath(__file__)
-print "sys.argv3",sys.argv[3]
+print("sys.argv3",sys.argv[3])
 scripts =THISPLUG+"/scripts"
 if not os.path.exists(scripts):
    scripts =sys.argv[3]+ "/TSmediaTools/Kodi/scripts"
@@ -51,9 +51,9 @@ try:
     sys.argv[0]=sys.argv[0].replace("wsyspath.py","default.py")
     sys.modules["__main__"].__file__=sys.argv[0]
 
-    print "wsyspath",sys.argv[2]
+    print("wsyspath",sys.argv[2])
     sys.argv[2]=sys.argv[2].replace('"','')
-    print "wsyspath",sys.argv[2]
+    print("wsyspath",sys.argv[2])
     
     import default
     

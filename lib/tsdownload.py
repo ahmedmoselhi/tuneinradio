@@ -41,8 +41,8 @@ from Components.Task import job_manager
 from Tools.Directories import resolveFilename, SCOPE_HDD
 from threading import Thread
 from xml.etree.cElementTree import fromstring as cet_fromstring
-from StringIO import StringIO
-from urllib import FancyURLopener
+from io import StringIO
+from urllib.request import FancyURLopener
 total = 0
 dlocation = config.TuneinRadio.downloadlocation.value
 if not dlocation.endswith("/"):
@@ -61,11 +61,11 @@ def freespace():
             available = float(diskSpace.f_bsize * diskSpace.f_bavail)
             #used = diskSpace.f_bsize * (diskSpace.f_blocks -diskSpace.f_bavail)
             
-            fspace=round(float((available) / (1024.0*1024.0)),2)        
-	    tspace=round(float((capacity) / (1024.0 * 1024.0)),1)
+            fspace=round(float((available) / (1024.0*1024.0)),2)
+            tspace=round(float((capacity) / (1024.0 * 1024.0)),1)
             #self.freespace=nspace
             spacestr='Free space(' +str(fspace)+'MB) Total space(' + str(tspace)+'MB)'
-	    #self["info1"].setText('Free space available:' +str(fspace)+'MB Total space:' + str(tspace)+' MB')
+            #self["info1"].setText('Free space available:' +str(fspace)+'MB Total space:' + str(tspace)+' MB')
             return spacestr
          except:
             return ' '   
@@ -78,13 +78,15 @@ def stopdownload():
     self.close()
 
 def getsize(site):
-        import urllib,os
+        import urllib.request, urllib.parse, urllib.error,os
         try:
                             if os.path.exists("/tmp/filesize"):
                                os.remove("/tmp/filesize")
-                            site = urllib.urlopen(site)
+                            site = urllib.request.urlopen(site)
                             meta = site.info()
-                            size= meta.getheaders("Content-Length")[0]
+                            size = meta.get("Content-Length")
+                            if not size:
+                                return None
 
                            
                             afile=open("/tmp/filesize","w")
@@ -103,7 +105,7 @@ def getdownloadrtmp(url, filename):
             commandstr = 'rtmpdump -r ' + link + ' -o ' + filename
             return commandstr
         link = "'" + parts[0] + "'"
-        print link
+        print(link)
         playpath = ''
         swfUrl = ''
         pageUrl = ''
@@ -126,7 +128,7 @@ def getdownloadrtmp(url, filename):
         return commandstr
     except:
         link = "'" + url + "'"
-        print 'error'
+        print('error')
         commandstr = 'rtmpdump -r ' + link + ' -o ' + filename
         return commandstr
 
@@ -137,7 +139,7 @@ class downloadJobrtmp(Job):
         Job.__init__(self, 'Download: %s' % filetitle)
         self.filename = filename
         self.retrycount = 0
-        print '63', filename
+        print('63', filename)
         downloadTaskrtmp(self, cmdline, filename)
 
     def retry(self):
@@ -150,7 +152,7 @@ class downloadJobrtmp(Job):
 
 
 class downloadTaskrtmp(Task):
-    ERROR_CORRUPT_FILE, ERROR_RTMP_ReadPacket, ERROR_SEGFAULT, ERROR_SERVER, ERROR_UNKNOWN = range(5)
+    ERROR_CORRUPT_FILE, ERROR_RTMP_ReadPacket, ERROR_SEGFAULT, ERROR_SERVER, ERROR_UNKNOWN = list(range(5))
 
     def __init__(self, job, cmdline, filename):
         Task.__init__(self, job, _('Downloading ...'))
@@ -179,11 +181,11 @@ class downloadTaskrtmp(Task):
                 tmpvalue = data[:data.find('%')]
                 tmpvalue = tmpvalue[tmpvalue.rfind(' '):].strip()
                 tmpvalue = tmpvalue[tmpvalue.rfind('(') + 1:].strip()
-                print '105', tmpvalue
+                print('105', tmpvalue)
             else:
                 Task.processOutput(self, data)
         except Exception as errormsg:
-            print 'Error processOutput: ' + str(errormsg)
+            print('Error processOutput: ' + str(errormsg))
             Task.processOutput(self, data)
 
     def processOutputLine(self, line):
@@ -192,7 +194,7 @@ class downloadTaskrtmp(Task):
         if line.startswith('ERROR:'):
             if line.find('RTMP_ReadPacket') != -1:
                 self.error = self.ERROR_RTMP_ReadPacket
-                print '126', self.error
+                print('126', self.error)
             elif line.find('corrupt file!') != -1:
                 self.error = self.ERROR_CORRUPT_FILE
                 os_system('rm -f %s' % self.filename)
@@ -289,7 +291,7 @@ class downloadTask(Task):
         self.progress = int(self.end * recvbytes / float(totalbytes))
 
     def http_finished(self, string = ''):
-        print '[http_finished]' + str(string), self.local
+        print('[http_finished]' + str(string), self.local)
         Task.processFinished(self, 0)
         
         
@@ -303,7 +305,7 @@ class downloadTask(Task):
     def http_failed(self, failure_instance = None, error_message = ''):
         if error_message == '' and failure_instance is not None:
             error_message = failure_instance.getErrorMessage()
-            print '[http_failed] ' + error_message
+            print('[http_failed] ' + error_message)
             Task.processFinished(self, 1)
             try:
                 filetitle = os_path.basename(self.local)
@@ -394,8 +396,8 @@ class downloadTasksScreen(Screen):
         if current is None:
             return
         else:
-            print "current",current
-            print current[1]
+            print("current",current)
+            print(current[1])
             try:
                 title = str(current[1])
             except:
@@ -403,7 +405,7 @@ class downloadTasksScreen(Screen):
 
             dlocation = config.TuneinRadio.downloadlocation.value + '/'
             filename = str(dlocation + title)
-            print "filenamexx",filename
+            print("filenamexx",filename)
             sref = eServiceReference(4097, 0, filename)
             sref.setName(title)
             if sref is not None:
@@ -424,7 +426,7 @@ class downloadTasksScreen(Screen):
         try:size=freespace()
         except:size=''
         sizestr=dlocation+" "+size
-        print "sizestr",sizestr
+        print("sizestr",sizestr)
         self['title'].setText(_(sizestr))
         self.Timer.startLongTimer(2)
 
@@ -482,7 +484,7 @@ class downloadTasksScreen(Screen):
 
     def keyOK(self):
         current = self['tasklist'].getCurrent()
-        print current
+        print(current)
         if current:
             job = current[0]
             self.job = job
@@ -492,7 +494,7 @@ class downloadTasksScreen(Screen):
     def abort(self):
 
         current = self['tasklist'].getCurrent()
-        print current
+        print(current)
         if current:
             job = current[0]
             
@@ -522,7 +524,7 @@ class downloadTasksScreen(Screen):
             downloadfolder = config.TuneinRadio.downloadlocation.value
             target=os.path.join(downloadfolder,self.jjob.name)
             #self.jjob.cancel()
-            print '167', self.jjob.name
+            print('167', self.jjob.name)
             try:
                from shutil import copyfile
                ctarget=target.strip()[:-4]+"-c"+".mp3"
@@ -540,7 +542,7 @@ class downloadTasksScreen(Screen):
             
 
     def JobViewCB(self, why):
-        print 'WHY---', why
+        print('WHY---', why)
 
     def keyCancel(self):
         self.close()
@@ -589,7 +591,7 @@ def viewdownloads(session, plugin_path = None):
 
 def startdownload(session, answer = 'download', myurl = None, filename = None, title = None, plugin_path = None, show = True):
     url = myurl
-    print '365', url, filename
+    print('365', url, filename)
     if answer == 'download':
         fname = filename
         svfile = filename
@@ -605,7 +607,7 @@ def startdownload(session, answer = 'download', myurl = None, filename = None, t
             job_manager.AddJob(downloadJob(url, svfile, title))
         else:
             params = url
-            print 'params A=', params
+            print('params A=', params)
             svfile = svfile.replace(' ', '').strip()
             params = params.replace(' swfVfy=', ' --swfVfy ')
             params = params.replace(' playpath=', ' --playpath ')
@@ -613,9 +615,9 @@ def startdownload(session, answer = 'download', myurl = None, filename = None, t
             params = params.replace(' pageUrl=', ' --pageUrl ')
             params = params.replace(' tcUrl=', ' --tcUrl ')
             params = params.replace(' swfUrl=', ' --swfUrl ')
-            print 'params B=', params
+            print('params B=', params)
             cmd = 'rtmpdump -r ' + params + " -o '" + svfile + "'"
-            print '384cmd', cmd
+            print('384cmd', cmd)
             job_manager.AddJob(downloadJobrtmp(cmd, svfile, title))
         if show == True:
                 tasklist = []

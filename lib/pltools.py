@@ -1,5 +1,5 @@
 # Embedded file name: /usr/lib/enigma2/python/Plugins/Extensions/ProhdIPTV/lib/ProhdIPTVfunctions.py
-import os, urllib
+import os, urllib.request, urllib.parse, urllib.error
 PLUGIN_PATH='/usr/lib/enigma2/python/Plugins/Extensions/TuneinRadio'
 logfile='/tmp/TuneinRadio.log'
 
@@ -155,7 +155,7 @@ def gethostname():
 
 def IsValidFileName(name, NAME_MAX=255):
     prohibited_characters = ['/', "\000", '\\', ':', '*', '<', '>', '|', '"']
-    if isinstance(name, basestring) and (1 <= len(name) <= NAME_MAX):
+    if isinstance(name, str) and (1 <= len(name) <= NAME_MAX):
         for it in name:
             if it in prohibited_characters:
                 return False
@@ -201,11 +201,11 @@ def addstreamboq(bouquetname=None):
 def addstream(url=None, name=None, bouquetname=None):
     error = 'none'
     bouquetname = 'TuneinRadio'
-    import urllib
+    import urllib.request, urllib.parse, urllib.error
 
 
     fileName = '/etc/enigma2/userbouquet.%s.radio' % bouquetname
-    out = '#SERVICE 4097:0:0:0:0:0:0:0:0:0:%s:%s\r\n' % (urllib.quote(url), urllib.quote(name))
+    out = '#SERVICE 4097:0:0:0:0:0:0:0:0:0:%s:%s\r\n' % (urllib.parse.quote(url), urllib.parse.quote(name))
     try:
         addstreamboq(bouquetname)
         if not os.path.exists(fileName):

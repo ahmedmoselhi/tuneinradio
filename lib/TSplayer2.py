@@ -1,5 +1,5 @@
 # Embedded file name: /usr/lib/enigma2/python/Plugins/Extensions/ProhdIPTV/lib/TSplayer.py
-import Queue
+import queue
 import random
 import os, re
 from Screens.InfoBarGenerics import *
@@ -62,7 +62,7 @@ class StatusScreen(Screen):
          str(self.sc_width))
         Screen.__init__(self, session)
         self.stand_alone = True
-        print 'initializing status display'
+        print('initializing status display')
         self['status'] = Label('')
         self.onClose.append(self.__onClose)
 
@@ -298,13 +298,13 @@ class TSRplayer(Screen, InfoBarBase, InfoBarSeek, InfoBarNotifications, InfoBarS
 
     def av(self):
         temp = int(self.getAspect())
-        print self.getAspectString(temp)
+        print(self.getAspectString(temp))
         temp = temp + 1
         if temp > 6:
             temp = 0
         self.new_aspect = temp
         self.setAspect(temp)
-        print self.getAspectString(temp)
+        print(self.getAspectString(temp))
         self.statusScreen.setStatus(self.getAspectString(temp))
 
     def ScreenSaverTimerStart(self):
@@ -376,7 +376,7 @@ class TSRplayer(Screen, InfoBarBase, InfoBarSeek, InfoBarNotifications, InfoBarS
         self.hide()
 
     def _mayShow(self):
-        print '244', self.audio
+        print('244', self.audio)
         if self.audio == True:
             try:
                 p = InfoBarShowHide()
@@ -484,7 +484,7 @@ class TSRplayer(Screen, InfoBarBase, InfoBarSeek, InfoBarNotifications, InfoBarS
                 title = self.serviceName
             else:
                self.serviceName = title 
-            print "xxurl",url
+            print("xxurl",url)
             if url is None or not url.startswith('http') and not url.startswith('rtmp'):
                 self['programm'].setText('invalid stream link1')
                 return
@@ -529,7 +529,7 @@ class TSRplayer(Screen, InfoBarBase, InfoBarSeek, InfoBarNotifications, InfoBarS
         elif message.find('GStreamer') != -1 and message.find('missing a plug-in') != -1:
             self.__evPluginError()
         elif message.find('GStreamer error') != -1:
-            print 'gsstreamer mah eroor', message
+            print('gsstreamer mah eroor', message)
             self.__evPluginError()
         elif message.find('No decoder available') != -1:
             self.__evPluginError()
@@ -578,7 +578,7 @@ class TSRplayer(Screen, InfoBarBase, InfoBarSeek, InfoBarNotifications, InfoBarS
     def __evAudioDecodeError(self):
         currPlay = self.session.nav.getCurrentService()
         sTagAudioCodec = currPlay.info().getInfoString(iServiceInformation.sTagAudioCodec)
-        print "[__evAudioDecodeError] audio-codec %s can't be decoded by hardware" % sTagAudioCodec
+        print("[__evAudioDecodeError] audio-codec %s can't be decoded by hardware" % sTagAudioCodec)
         if sTagAudioCodec is not None:
             self['programm'].setText(str(sTagAudioCodec))
             
@@ -588,17 +588,17 @@ class TSRplayer(Screen, InfoBarBase, InfoBarSeek, InfoBarNotifications, InfoBarS
     def __evVideoDecodeError(self):
         currPlay = self.session.nav.getCurrentService()
         sTagVideoCodec = currPlay.info().getInfoString(iServiceInformation.sTagVideoCodec)
-        print "[__evVideoDecodeError] video-codec %s can't be decoded by hardware" % sTagVideoCodec
+        print("[__evVideoDecodeError] video-codec %s can't be decoded by hardware" % sTagVideoCodec)
         if sTagVideoCodec is not None:
             self['programm'].setText(str(sTagVideoCodec))
-            print '3showcodec,sTitle', str(sTagVideoCodec)
+            print('3showcodec,sTitle', str(sTagVideoCodec))
             
         return
 
     def __evPluginError(self):
         currPlay = self.session.nav.getCurrentService()
         message = currPlay.info().getInfoString(iServiceInformation.sUser + 12)
-        print '[__evPluginError]', message
+        print('[__evPluginError]', message)
         if message is not None:
             self['programm'].setText(str(message))
             

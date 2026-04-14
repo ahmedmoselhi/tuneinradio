@@ -35,7 +35,7 @@ class tsplaylist(Screen):
         self.sendback = sendback
         
         self.playlist = playlist
-        print self.playlist
+        print(self.playlist)
        
         self.select_set = False
         self.lucent = 1

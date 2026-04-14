@@ -115,7 +115,7 @@ def readfav(mode = 'GFavorites', addon_id = None, section = None):
     except:
         trace_error()
         list1.append(('Error:favorites2.xml corrupted or not exists', '', '', '', 1))
-        print 'error in reading favorite xml file'
+        print('error in reading favorite xml file')
         return list1
 
     return

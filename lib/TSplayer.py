@@ -1,5 +1,5 @@
 # Embedded file name: /usr/lib/enigma2/python/Plugins/Extensions/ProhdIPTV/lib/TSplayer.py
-import Queue
+import queue
 import random
 import os, re
 from twisted.web.client import downloadPage, getPage, error
@@ -70,7 +70,7 @@ class StatusScreen(Screen):
          str(self.sc_width))
         Screen.__init__(self, session)
         self.stand_alone = True
-        print 'initializing status display'
+        print('initializing status display')
         self['status'] = Label('')
         self.onClose.append(self.__onClose)
 
@@ -178,7 +178,7 @@ class TSRadioplayer(Screen, InfoBarBase, InfoBarSeek, InfoBarNotifications,InfoB
         
         if serviceUrl == '' and serviceRef is not None:
             serviceName, serviceUrl = getserviceinfo(serviceRef)
-        print "playlistplayer", playlist   
+        print("playlistplayer", playlist)   
         if playlist == []:
             playlist.append((serviceName, serviceUrl, serviceIcon))
         self.process_item=process_item
@@ -368,13 +368,13 @@ class TSRadioplayer(Screen, InfoBarBase, InfoBarSeek, InfoBarNotifications,InfoB
 
     def av(self):
         temp = int(self.getAspect())
-        print self.getAspectString(temp)
+        print(self.getAspectString(temp))
         temp = temp + 1
         if temp > 6:
             temp = 0
         self.new_aspect = temp
         self.setAspect(temp)
-        print self.getAspectString(temp)
+        print(self.getAspectString(temp))
         self.statusScreen.setStatus(self.getAspectString(temp))
 
     def ScreenSaverTimerStart(self):
@@ -422,15 +422,15 @@ class TSRadioplayer(Screen, InfoBarBase, InfoBarSeek, InfoBarNotifications,InfoB
         return
 
     def ShowCover(self, localpic):
-        print "localpicxxx2",localpic
-        print "self.playlistxx",self.playlist,self.playindex
+        print("localpicxxx2",localpic)
+        print("self.playlistxx",self.playlist,self.playindex)
         from pltools import log
         log("localpic",localpic)
         #localpic="/tmp/cover.jpg"
         localpic= self.playlist[self.playindex][2]
         log('self.playlist',self.playlist)
         log('self.playindex',self.playindex)
-        print "localpicddd",localpic
+        print("localpicddd",localpic)
         if not fileExists(localpic):
            localpic=plugin_path + '/skin/micons/TuneinRadio.png'
         if True :   
@@ -458,7 +458,7 @@ class TSRadioplayer(Screen, InfoBarBase, InfoBarSeek, InfoBarNotifications,InfoB
         return
 
     def ShowCover3(self, localpic):
-        print "localpicxxx",localpic
+        print("localpicxxx",localpic)
         from pltools import log
         log("localpic",localpic)
         if self.myphotos==False:
@@ -493,7 +493,7 @@ class TSRadioplayer(Screen, InfoBarBase, InfoBarSeek, InfoBarNotifications,InfoB
         self.hide()
 
     def _mayShow(self):
-        print '244', self.audio
+        print('244', self.audio)
         return
         if self.audio == True:
             try:
@@ -619,13 +619,13 @@ class TSRadioplayer(Screen, InfoBarBase, InfoBarSeek, InfoBarNotifications,InfoB
         from .showinfo import showinfoscreen
         self.session.open(showinfoscreen,message,"TuneinRadio")
     def playitem(self,param):
-                print "paramffff",param
+                print("paramffff",param)
                 try:
                     url,title=self.process_item(param,self.playindex)
                 except:
                     url=None
                     title=None
-                print "url,titleffff",url,title
+                print("url,titleffff",url,title)
                 self.loadPic(title)
                 return url[1],url[0]
         
@@ -643,7 +643,7 @@ class TSRadioplayer(Screen, InfoBarBase, InfoBarSeek, InfoBarNotifications,InfoB
                 title = self.serviceName
             else:
                self.serviceName = title 
-            print "xxurl",url
+            print("xxurl",url)
             if False:
                 
                 
@@ -693,7 +693,7 @@ class TSRadioplayer(Screen, InfoBarBase, InfoBarSeek, InfoBarNotifications,InfoB
         elif message.find('GStreamer') != -1 and message.find('missing a plug-in') != -1:
             self.__evPluginError()
         elif message.find('GStreamer error') != -1:
-            print 'gsstreamer mah eroor', message
+            print('gsstreamer mah eroor', message)
             self.__evPluginError()
         elif message.find('No decoder available') != -1:
             self.__evPluginError()
@@ -747,7 +747,7 @@ class TSRadioplayer(Screen, InfoBarBase, InfoBarSeek, InfoBarNotifications,InfoB
     def __evAudioDecodeError(self):
         currPlay = self.session.nav.getCurrentService()
         sTagAudioCodec = currPlay.info().getInfoString(iServiceInformation.sTagAudioCodec)
-        print "[__evAudioDecodeError] audio-codec %s can't be decoded by hardware" % sTagAudioCodec
+        print("[__evAudioDecodeError] audio-codec %s can't be decoded by hardware" % sTagAudioCodec)
         if sTagAudioCodec is not None:
             self['programm'].setText(str(sTagAudioCodec))
             
@@ -757,17 +757,17 @@ class TSRadioplayer(Screen, InfoBarBase, InfoBarSeek, InfoBarNotifications,InfoB
     def __evVideoDecodeError(self):
         currPlay = self.session.nav.getCurrentService()
         sTagVideoCodec = currPlay.info().getInfoString(iServiceInformation.sTagVideoCodec)
-        print "[__evVideoDecodeError] video-codec %s can't be decoded by hardware" % sTagVideoCodec
+        print("[__evVideoDecodeError] video-codec %s can't be decoded by hardware" % sTagVideoCodec)
         if sTagVideoCodec is not None:
             self['programm'].setText(str(sTagVideoCodec))
-            print '3showcodec,sTitle', str(sTagVideoCodec)
+            print('3showcodec,sTitle', str(sTagVideoCodec))
             
         return
 
     def __evPluginError(self):
         currPlay = self.session.nav.getCurrentService()
         message = currPlay.info().getInfoString(iServiceInformation.sUser + 12)
-        print '[__evPluginError]', message
+        print('[__evPluginError]', message)
         if message is not None:
             self['programm'].setText(str(message))
             
@@ -808,7 +808,7 @@ class TSRadioplayer(Screen, InfoBarBase, InfoBarSeek, InfoBarNotifications,InfoB
             sTitle = sTitle[:50]
             sTitle = sTitle.replace(' ', '+')
             gimage_url = 'https://www.google.co.in/search?q='+ sTitle+"&source=lnms&tbm=isch"
-            print "gimage_urlxxx",gimage_url,sTitle
+            print("gimage_urlxxx",gimage_url,sTitle)
             self.gimage_url=gimage_url
             self.all_images=[]
             mypath=os.path.join(str(config.TuneinRadio.downloadlocation.value),"myphotos")
@@ -863,14 +863,14 @@ class TSRadioplayer(Screen, InfoBarBase, InfoBarSeek, InfoBarNotifications,InfoB
         return
 
     def showerror2(self, error):
-        print "showeeroor2xxx",error
+        print("showeeroor2xxx",error)
         cover = PLUGIN_PATH + '/skin/images/infopanel.png'
         
         copyfile(cover, '/tmp/cover.jpg')
         self.ShowCover(None)
         return
 def read_url(site):
-    import urllib2,cookielib
+    import urllib.request, urllib.error, urllib.parse,http.cookiejar
 
     #site= "http://www.nseindia.com/live_market/dynaContent/live_watch/get_quote/getHistoricalData.jsp?symbol=JPASSOCIAT&fromDate=1-JAN-2012&toDate=1-AUG-2012&datePeriod=unselected&hiddDwnld=true"
     hdr = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.11 (KHTML, like Gecko) Chrome/23.0.1271.64 Safari/537.11',
@@ -880,10 +880,10 @@ def read_url(site):
            'Accept-Language': 'en-US,en;q=0.8',           
            'Connection': 'keep-alive'}
 
-    req = urllib2.Request(site, headers=hdr)
+    req = urllib.request.Request(site, headers=hdr)
 
     
-    page = urllib2.urlopen(req,timeout=15)
+    page = urllib.request.urlopen(req,timeout=15)
    
     
     
@@ -916,11 +916,11 @@ def getfirst_image(link,index):
     import re
     blocks=s.split('class="rg_meta')
     i=0
-    print "blocks",len(blocks)
+    print("blocks",len(blocks))
     list1=[]
     first_image=''
     for block in blocks:
-        print "block",block
+        print("block",block)
         i=i+1
         if i==1:
             continue
