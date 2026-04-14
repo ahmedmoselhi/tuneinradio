@@ -20,7 +20,7 @@
 # *
 # */
 import sys
-import urllib, urllib2, re, os
+import urllib.request, urllib.parse, urllib.error, urllib.request, urllib.error, urllib.parse, re, os
 module_path = '/usr/lib/enigma2/python/Plugins/Extensions/TuneinRadio/addons/radio/TuneinRadio'
 path = '/tmp/TuneinRadio'
 
@@ -37,7 +37,7 @@ from Plugins.Extensions.TuneinRadio.lib.pltools import log
 
 def showmenu():
         
-	addDir('Search',"/tag/",103,'img/search.png',1)
+        addDir('Search',"/tag/",103,'img/search.png',1)
         addDir('Local','local',100,'img/local.png','',1)
        
          
@@ -58,7 +58,7 @@ def search(url,searchtxt):
         searchtxt=searchtxt.replace(' ','+')    
         results = __tunein__.search(searchtxt, 'standard')
         stations=tunein.process_tunein_json(results)
-        print "searchxx",searchtxt,stations        
+        print("searchxx",searchtxt,stations)        
         for station in stations:
                     addDir(station[0],station[1],station[2],station[3],station[4],station[5])    
 
@@ -69,7 +69,7 @@ def search(url,searchtxt):
                 
         
 def getlocalstations(namemain,urlmain,page):##movies
-                print "page",page
+                print("page",page)
 
                 results = __tunein__.browse_local(
                 username='', latlon='')
@@ -91,10 +91,10 @@ def getstreams(name,urlmain,page,image):##series
         result = __tunein__.tune(urlmain)
         if len(result) > 0:
             if len(result)== 1:
-                print "stream",result[0]
+                print("stream",result[0])
                 #playlink(result[0])
                 #return
-            print "result",result
+            print("result",result)
             for stream in result:
                 addDir(name,stream,10,image,'',1,link=True)
             
@@ -120,7 +120,7 @@ def get_params(action_param):
             if len(splitparams) == 2:
                 param[splitparams[0]] = splitparams[1]
 
-    print 'input,output', paramstring, param
+    print('input,output', paramstring, param)
     return param
 
 
@@ -132,8 +132,8 @@ list2 = []
 
 def readnet(url):
     try:
-        req = urllib2.Request(url)
-        response = urllib2.urlopen(req)
+        req = urllib.request.Request(url)
+        response = urllib.request.urlopen(req)
         data = response.read()
         response.close()
         return data
@@ -147,9 +147,9 @@ def addDir(name, url, mode, iconimage, desc = '', page = '',link=False):
     try:name=name.encode("utf-8","ignore")
     except:pass
     if not page == '':
-        u = module_path + '?url=' + urllib.quote_plus(url) + '&mode=' + str(mode) + '&name=' + urllib.quote_plus(name) + '&desc=' + urllib.quote_plus(desc) + '&page=' + str(page)+ '&image=' + urllib.quote_plus(image)
+        u = module_path + '?url=' + urllib.parse.quote_plus(url) + '&mode=' + str(mode) + '&name=' + urllib.parse.quote_plus(name) + '&desc=' + urllib.parse.quote_plus(desc) + '&page=' + str(page)+ '&image=' + urllib.parse.quote_plus(image)
     else:
-        u = module_path + '?url=' + urllib.quote_plus(url) + '&mode=' + str(mode) + '&name=' + urllib.quote_plus(name) + '&desc=' + urllib.quote_plus(desc) + '&page='+ '&image=' + urllib.quote_plus(image)
+        u = module_path + '?url=' + urllib.parse.quote_plus(url) + '&mode=' + str(mode) + '&name=' + urllib.parse.quote_plus(name) + '&desc=' + urllib.parse.quote_plus(desc) + '&page='+ '&image=' + urllib.parse.quote_plus(image)
     if link == True:
         list2.append((name,
          url,
@@ -195,16 +195,16 @@ def process_mode(list1 = [], action_param = None,searchtxt=None):
         page = ''
         image = '/usr/lib/enigma2/python/Plugins/Extensions/TuneinRadio/addons/radio/TuneinRadio/icon.png'
         try:
-            url = urllib.unquote_plus(params['url'])
+            url = urllib.parse.unquote_plus(params['url'])
         except:
             pass
 
         try:
-            name = urllib.unquote_plus(params['name'])
+            name = urllib.parse.unquote_plus(params['name'])
         except:
             pass
         try:
-            image = urllib.unquote_plus(params['image'])
+            image = urllib.parse.unquote_plus(params['image'])
         except:
             pass
         try:
@@ -217,23 +217,23 @@ def process_mode(list1 = [], action_param = None,searchtxt=None):
         except:
             page = 1
 
-        print 'Mode: ' + str(mode)
-        print 'URL: ' + str(url)
-        print 'Name: ' + str(name)
-        print 'page: ' + str(page)
+        print('Mode: ' + str(mode))
+        print('URL: ' + str(url))
+        print('Name: ' + str(name))
+        print('page: ' + str(page))
         if type(url) == type(str()):
-            url = urllib.unquote_plus(url)
+            url = urllib.parse.unquote_plus(url)
         if mode == None:
             
             getlocalstations(name,url,page)
         elif mode == 103:
-             print '' + url
+             print('' + url)
              search(url,searchtxt)  
         elif mode == 10:
-            print '' + url
+            print('' + url)
             getstreams(name,url,page,image)
         elif mode == 300:
-            print '' + url
+            print('' + url)
             getstreams(name,url,page,image)
     else:
         addDir('Error:script error [error 1050]', '', '', '', desc='', page='')

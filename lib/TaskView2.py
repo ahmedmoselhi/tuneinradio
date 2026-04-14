@@ -151,7 +151,7 @@ class JobViewNew(InfoBarNotifications, Screen, ConfigListScreen):
     def stop_job(self, result):
         if result:
             self.job.cancel()
-            print '167', self.job.name
+            print('167', self.job.name)
             downloadfolder = config.TuneinRadio.downloadlocation.value
 
 

@@ -4,7 +4,7 @@ from Screens.Screen import Screen
 from enigma import loadPNG, eTimer
 from Components.ActionMap import ActionMap, NumberActionMap
 from twisted.web.client import downloadPage, getPage
-import urllib2
+import urllib.request, urllib.error, urllib.parse
 
 
 import os
@@ -78,7 +78,7 @@ class bootlogo(Screen):
 
     def addErrback(self, result):
         if result:
-            print "Twisted web failed:failed to download file "+str(result)
+            print("Twisted web failed:failed to download file "+str(result))
         #self.disappear()
 
     def parseData(self, data):
@@ -101,7 +101,7 @@ class bootlogo(Screen):
                         self.version = version
                     if line.startswith('software_fixupdate') and '=' in line:
                         new_update_file = line.split('=')[1]
-                        print 'new_update_file', new_update_file
+                        print('new_update_file', new_update_file)
                         newupdate = True
                         try:
                             if new_update_file.strip() == '':

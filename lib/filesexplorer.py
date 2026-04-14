@@ -139,7 +139,7 @@ def checkdownloadPath(path = None):
             return (False, 'No Download direcotry given')
         sp = []
         sp = path.split('/')
-        print sp
+        print(sp)
         if len(sp) > 1:
             if sp[1] != 'media':
                 return (False, mounted_string % path)
@@ -151,11 +151,11 @@ def checkdownloadPath(path = None):
         while m and not mounted:
             if m.find('/%s/%s' % (sp[1], sp[2])) is not -1:
                 mounted = True
-                print m
+                print(m)
                 sp2 = m.split(' ')
-                print sp2
+                print(sp2)
                 if sp2[2].startswith('ext') or sp2[2].endswith('fat'):
-                    print '[stFlash] swappable'
+                    print('[stFlash] swappable')
                     swappable = True
             m = f.readline()
 
@@ -565,11 +565,11 @@ class TuneinRadioFiles(Screen):
                 self.mediafiles.sort(key=lambda s: os.path.getmtime(s[2]), reverse=False)
             elif self.sort == 'sort_default':
                 self.mediafiles.sort(key=lambda s: os.path.getmtime(s[2]), reverse=True)
-            self.streamMenuList.setList(map(TuneinRadiofexplorer_filesexplorer, self.mediafiles))
+            self.streamMenuList.setList(list(map(TuneinRadiofexplorer_filesexplorer, self.mediafiles)))
             self['infoload'].setText(' ')
         except:
             self.mediafiles.append(('Invalid download path', ''))
-            self.streamMenuList.setList(map(TuneinRadiofexplorer_filesexplorer, self.mediafiles))
+            self.streamMenuList.setList(list(map(TuneinRadiofexplorer_filesexplorer, self.mediafiles)))
             self['infoload'].setText(' ')
 
     def changepath(self):

@@ -47,7 +47,7 @@ def IsValidFileName(name, NAME_MAX = 255):
      '>',
      '|',
      '"']
-    if isinstance(name, basestring) and 1 <= len(name) <= NAME_MAX:
+    if isinstance(name, str) and 1 <= len(name) <= NAME_MAX:
         for it in name:
             if it in prohibited_characters:
                 return False
@@ -80,7 +80,7 @@ def checkdownloadPath(path = None):
             return (False, 'No Download direcotry given')
         sp = []
         sp = path.split('/')
-        print sp
+        print(sp)
         if len(sp) > 1:
             if sp[1] != 'media':
                 return (False, mounted_string % path)
@@ -92,11 +92,11 @@ def checkdownloadPath(path = None):
         while m and not mounted:
             if m.find('/%s/%s' % (sp[1], sp[2])) is not -1:
                 mounted = True
-                print m
+                print(m)
                 sp2 = m.split(' ')
-                print sp2
+                print(sp2)
                 if sp2[2].startswith('ext') or sp2[2].endswith('fat'):
-                    print '[stFlash] swappable'
+                    print('[stFlash] swappable')
                     swappable = True
             m = f.readline()
 
@@ -174,7 +174,7 @@ class TuneinRadiodownload(Screen):
         text = _('Download location:') + config.TuneinRadio.downloadlocation.value + '\nFreespace:' + self.calfreespace()
         self['text'] = Label(text)
         self.lines = []
-        print '102', self.url
+        print('102', self.url)
         self['list'] = MenuList(self.list)
         self['actions'] = ActionMap(['MsgBoxActions', 'DirectionActions'], {'cancel': self.cancel,
          'ok': self.ok,
@@ -195,7 +195,7 @@ class TuneinRadiodownload(Screen):
         self['text'].setText(text)
 
     def progress_callback(self, data):
-        print data
+        print(data)
 
     def startdownload(self, action = 'download'):
         if action == 'view':

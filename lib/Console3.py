@@ -63,7 +63,7 @@ class Console3(Screen):
         self.setTitle(self.newtitle)
 
     def startRun(self):
-        print 'Console: executing in run', self.run, ' the command:', self.cmdlist[self.run]
+        print('Console: executing in run', self.run, ' the command:', self.cmdlist[self.run])
         if self.container.execute(self.cmdlist[self.run]):
             self.runFinished(-1)
 

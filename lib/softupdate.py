@@ -20,8 +20,8 @@ def dataupdates():
     updates = None
     builddate = ''
     try:
-        import urllib2
-        fp = urllib2.urlopen(server_updatesfile)
+        import urllib.request, urllib.error, urllib.parse
+        fp = urllib.request.urlopen(server_updatesfile)
         count = 0
         lines = fp.readlines()
         link16 = ''
@@ -276,7 +276,7 @@ class updatesscreen(Screen):##change pngs path
                 return
 
             self.link = link
-            print 'version,currversion', version, currversion
+            print('version,currversion', version, currversion)
             if version.strip() == currversion.strip():
                 self['info'].setText(_('Plugin version: ' + currversion + '\nmfaraj57\n\n TuneinRadio is uptodate\n'))
                 self.update = True
@@ -423,7 +423,7 @@ class ConsoleUpdateScreen(Screen):##change plugin path
         pass
 
     def mplog(self, str1):
-        print 'st', str1
+        print('st', str1)
         str2=self['tslog'].getText()
         str3=str2+"\n"+str1
         self['tslog'].setText(str3)
@@ -471,5 +471,5 @@ class ConsoleUpdateScreen(Screen):##change plugin path
 
 def downloadurl(url):
     localf = '/tmp/tmp.pac'
-    import urllib
-    a, b = urllib.urlretrieve(url, localf)
+    import urllib.request, urllib.parse, urllib.error
+    a, b = urllib.request.urlretrieve(url, localf)
